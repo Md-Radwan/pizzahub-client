@@ -23,6 +23,28 @@ const dashboardPaths = {
   admin: "/dashboard/admin/overview",
 };
 
+const profilePaths = {
+  vendor: "/dashboard/vendor/profile",
+  customer: "/dashboard/customer/profile",
+  admin: "/dashboard/admin/profile",
+};
+
+// const dashboardPaths = {
+//   vendor: "/dashboard/vendor/overview",
+//   customer: "/dashboard/customer/overview",
+//   admin: "/dashboard/admin/overview",
+// };
+
+// const profilePaths = {
+//   vendor: "/dashboard/vendor/profile",
+//   customer: "/dashboard/customer/profile",
+//   admin: "/dashboard/admin/profile",
+// };
+
+// const profilePath = user
+//   ? profilePaths[user.role] || "/dashboard"
+//   : "/dashboard";
+
 export default function Navbar() {
   const router = useRouter();
 
@@ -43,8 +65,16 @@ export default function Navbar() {
   const user = session?.user;
 
   const dashboardPath = user
-    ? dashboardPaths[user.role] || "/dashboard"
-    : "/dashboard";
+  ? dashboardPaths[user.role] || "/dashboard"
+  : "/dashboard";
+
+const profilePath = user
+  ? profilePaths[user.role] || "/dashboard"
+  : "/dashboard";
+
+//   const dashboardPath = user
+//     ? dashboardPaths[user.role] || "/dashboard"
+//     : "/dashboard";
 
   const initials =
     user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
@@ -194,7 +224,7 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/dashboard"
+                    href={profilePath}
                     onClick={() => setProfileMenuOpen(false)}
                     className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#514A43] transition hover:bg-[#FFF5EE] hover:text-[#B92F20]"
                   >
@@ -322,7 +352,7 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/dashboard"
+                    href={profilePath}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium hover:bg-[#FFF5EE]"
                   >
